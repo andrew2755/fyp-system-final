@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYPHub - Coordinator Dashboard</title>
+  <!-- 确保CSS文件路径正确 -->
+  <link rel="stylesheet" href="../Coordinator static/coordinator.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+      <h2>FYPHub</h2>
+      <ul>
+        <li class="active"><a href="#dashboard">🏠 Dashboard</a></li>
+        <li><a href="#manage-announcements">📢 Manage Announcements</a></li>
+        <li><a href="#supervisor-quota">👨‍🏫 Supervisor Quota</a></li>
+        <li><a href="#project-overview">📊 Project Overview</a></li>
+        <li class="logout"><a href="../templates/UI.html">🔐 Logout</a></li>
+      </ul>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content" id="dynamic-content">
+      <!-- 协调员的内容将在这里动态显示 -->
+    </div>
+  </div>
+
+  <!-- 协调员专属的JS控制器 -->
+  <script src="../Coordinator static/coordinator_app.js"></script>
+</body>
+</html>

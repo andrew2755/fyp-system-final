@@ -1,0 +1,35 @@
+<!-- _coordinator_dashboard_content.html -->
+<header>
+  <h1>Welcome, Coordinator</h1>
+  <p>Manage FYP processes, announcements, and supervisor allocations.</p>
+</header>
+
+<div class="coordinator-grid">
+  <!-- 卡片1: 公告板 -->
+  <div class="card">
+    <h3>Announcement Board</h3>
+    <!-- !!! 关键修改: 加上唯一的ID !!! -->
+    <ul class="announcement-list" id="dashboard-announcement-list">
+      <li>Loading...</li>
+    </ul>
+    <button id="btn-add-announcement-dash" class="btn btn-primary">+ Add Announcement</button>
+  </div>
+
+  <!-- 卡片2: 导师配额 (保持不变) -->
+  <div class="card">
+    <h3>Supervisor Quota Overview</h3>
+    <table>
+      <thead> ... </thead>
+      <tbody id="quota-table-body"></tbody>
+    </table>
+  </div>
+
+  <!-- 卡片3: 项目总览 -->
+  <div class="card">
+    <h3>Overall Project Summary</h3>
+    <!-- !!! 关键修改: 加上唯一的ID !!! -->
+    <ul class="summary-list" id="dashboard-summary-list">
+      <li>Loading...</li>
+    </ul>
+  </div>
+</div>

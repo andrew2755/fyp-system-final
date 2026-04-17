@@ -1,0 +1,35 @@
+<!-- _manage_announcements_content.html -->
+<header>
+    <h1>Manage Announcements</h1>
+    <p>Create, edit, or delete announcements for all users.</p>
+</header>
+
+<div class="grid-container-large">
+    <!-- 左侧：发布新公告的表单 (保持不变) -->
+    <div class="card">
+        <h3>Create New Announcement</h3>
+        <form id="announcement-form">
+            <div class="form-group">
+                <label for="announcement-title">Title</label>
+                <input type="text" id="announcement-title" placeholder="Enter the announcement title" required>
+            </div>
+            <div class="form-group">
+                <label for="announcement-content">Content</label>
+                <textarea id="announcement-content" rows="8" placeholder="Write the announcement details here..." required></textarea>
+            </div>
+            <button class="btn btn-primary">Publish Announcement</button>
+        </form>
+    </div>
+
+    <!-- 右侧：已发布的公告列表 -->
+    <div class="card">
+        <h3>Published Announcements</h3>
+        <!-- 
+          !!! 关键修改:
+          我们把写死的列表换成一个空的、带ID的容器，让JS来动态生成。
+        -->
+        <div id="published-list-container" class="announcement-manage-list">
+            <p>Loading announcements...</p>
+        </div>
+    </div>
+</div>

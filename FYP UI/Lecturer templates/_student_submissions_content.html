@@ -1,0 +1,52 @@
+<!-- Lecturer templates/_student_submissions_content.html -->
+<header>
+    <h1>All Student Submissions</h1>
+    <p>Review and manage all project submissions assigned to you.</p>
+</header>
+
+<div class="card">
+    <!-- 在 _student_submissions_content.html 文件里 -->
+<table>
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Project Title</th>
+            <th>Date Submitted</th>
+            <th>TRF Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Andrew Sia</td>
+            <td>Intelligent FYP Submission and Feedback Management Module</td>
+            <td>20 Nov 2025</td>
+            <td><span class="status submitted">Submitted</span></td>
+            <!-- !!! 关键修改: 把 button 换成带 href 的 a 标签 !!! -->
+            <td><a href="#give-feedback/andrew-sia" class="btn btn-review">Review</a></td>
+        </tr>
+        <tr>
+            <td>Melissa Tan</td>
+            <td>AI-Powered Campus Navigation App</td>
+            <td>18 Nov 2025</td>
+            <td><span class="status pending">Pending</span></td>
+            <td><a href="#give-feedback/melissa-tan" class="btn btn-view">View</a></td>
+        </tr>
+        <tr>
+            <td>Jason Lee</td>
+            <td>E-commerce Website for Local Handicrafts</td>
+            <td>15 Nov 2025</td>
+            <td><span class="status revision">Needs Revision</span></td>
+            <td><a href="#give-feedback/jason-lee" class="btn btn-review">Review</a></td>
+        </tr>
+        <tr>
+            <td>Sarah Chen</td>
+            <td>Gamified Learning Platform for Children</td>
+            <td>12 Nov 2025</td>
+            <td><span class="status approved">Approved</span></td>
+            <td><a href="#give-feedback/sarah-chen" class="btn btn-view">View Details</a></td>
+        </tr>
+        <!-- ... 其他行也是一样 ... -->
+    </tbody>
+</table>
+</div>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYPHub - Student Dashboard</title>
+  <!-- CSS链接可以安全地放在head里 -->
+  <link rel="stylesheet" href="../Student static/Student.css">
+</head>
+<body>
+
+  <!-- 父容器 -->
+  <div class="dashboard-container">
+    
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+      <h2>FYPHub</h2>
+      <!-- 确保所有链接都有正确的 hash -->
+      <ul>
+        <li class="active"><a href="#dashboard"><i>🏠</i> Dashboard</a></li>
+        <li><a href="#submit-trf"><i>📄</i> Submit TRF</a></li>
+        <li><a href="#feedback"><i>📝</i> Feedback</a></li>
+        <li><a href="#announcements"><i>📢</i> Announcements</a></li>
+        <li class="logout"><a href="../templates/UI.html"><i>🔐</i> Logout</a></li>
+      </ul>
+    </div>
+
+    <!-- 
+      主内容区 
+      !!! 关键检查点 #1: 确保这个ID是存在的 !!!
+    -->
+    <div class="main-content" id="dynamic-content">
+      <!-- 初始内容会由JS加载进来 -->
+      <p>Loading...</p>
+    </div>
+  </div>
+
+  <!-- 
+    !!! 关键检查点 #2: 确保script标签在body结束前的最后位置 !!!
+    这保证了在JS开始运行之前，页面上所有的HTML元素都已经被创建好了。
+  -->
+  <script src="../Student static/student_app.js"></script>
+</body>
+</html>

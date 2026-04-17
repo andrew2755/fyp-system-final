@@ -1,0 +1,157 @@
+<!-- Lecturer templates/_milestones_content.html (FINAL & CORRECTED VERSION) -->
+
+<header>
+    <h1>Milestones Verification</h1>
+    <p>Manage and track the milestone progress for all your students.</p>
+</header>
+
+<!-- 
+  =======================================
+  === 视图 1: 学生进度列表 (默认显示) ===
+  =======================================
+-->
+<div id="milestone-list-view">
+    <div class="card">
+        <div class="list-header">
+            <h3>Student Progress List</h3>
+            <button id="btn-create-new" class="btn btn-primary">+ Create New Form</button>
+        </div>
+        <!-- JS会在这里动态生成学生列表 -->
+        <div class="student-list">
+            <p style="padding: 20px;">Loading student progress...</p>
+        </div>
+    </div>
+</div>
+
+<!-- 
+  ==========================================
+  === 视图 2: 详细的编辑表单 (默认隐藏) ===
+  ==========================================
+-->
+<div id="milestone-form-view" style="display: none;">
+    <div class="card">
+        <button id="btn-back-to-list" class="btn btn-secondary back-button">← Back to List</button>
+        
+        <!-- 
+          !!! 关键: <form> 标签现在包裹住所有输入部分和最终的保存按钮 !!! 
+        -->
+        <form id="milestone-form">
+            
+            <!-- --- Section 1: Basic Info --- -->
+            <div class="form-section">
+                 <div class="trf-grid">
+                    <div class="grid-col">
+                        <div class="form-group">
+                            <label>FYP Title:</label>
+                            <input type="text" id="form-fyp-title" placeholder="Enter student's project title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Student Name:</label>
+                            <input type="text" id="form-student-name" placeholder="Enter student's name" required>
+                        </div>
+                    </div>
+                    <div class="grid-col">
+                        <div class="form-group">
+                            <label>Supervisor:</label>
+                            <!-- !!! 关键: 这个输入框现在是可编辑的 !!! -->
+                            <input type="text" id="form-supervisor-name" placeholder="Enter supervisor's name">
+                        </div>
+                        <div class="form-group">
+                            <label>Student ID:</label>
+                            <input type="text" id="form-student-id" placeholder="Enter student's ID">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- --- Section 2: Milestones Table --- -->
+            <div class="form-section">
+                <h4>Milestones</h4>
+                <table class="milestone-table">
+                    <thead>
+                        <tr>
+                            <th class="week">Week</th>
+                            <th class="milestone">Milestone & Evidence</th>
+                            <th class="marks">Marks (%)</th>
+                            <th class="score">Score</th>
+                            <th class="action">Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Milestone 1 -->
+                        <tr>
+                            <td>1</td>
+                            <td><strong>Milestone 1: Project Plan Review & Refinement</strong><br>Evidence: Correction – Revised project/report/research execution plan...</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 2 -->
+                        <tr>
+                            <td>3</td>
+                            <td><strong>Milestone 2: System Development/Research Implementation</strong><br>Evidence: Implementation – Report development logs/execution...</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 3 -->
+                        <tr>
+                            <td>4</td>
+                            <td><strong>Milestone 3: System Development/Research Implementation</strong><br>Evidence: Implementation – Completed implementation/experiment</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 4 -->
+                        <tr>
+                            <td>6</td>
+                            <td><strong>Milestone 4: Project Deployment</strong><br>Evidence: Implementation – Deployed system, application apk...</td>
+                            <td>1</td>
+                            <td><input type="number" class="score-input" min="0" max="1"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 5 -->
+                        <tr>
+                            <td>7</td>
+                            <td><strong>Milestone 5: Test Planning</strong><br>Evidence: Evaluation – Test plan/Questionnaires/Experiment finalised</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 6 -->
+                        <tr>
+                            <td>8</td>
+                            <td><strong>Milestone 6: Testing Execution</strong><br>Evidence: Evaluation – Test/experiment has been conducted and data has been collected</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 7 -->
+                        <tr>
+                            <td>11</td>
+                            <td><strong>Milestone 7: Results Discussion and Comparative Evaluation</strong><br>Evidence: Chapter 4 – Completed up till discussion and analysis...</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                        <!-- Milestone 8 -->
+                        <tr>
+                            <td>12</td>
+                            <td><strong>Milestone 8: Final Document Submission</strong><br>Evidence: Chapter 5 – Conclusion and a complete thesis...</td>
+                            <td>2</td>
+                            <td><input type="number" class="score-input" min="0" max="2"></td>
+                            <td><button type="button" class="btn btn-verify">Approve</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="save-progress-bar">
+                     <!-- 
+                       !!! 关键: 这个按钮现在是 type="submit" !!!
+                       它会触发 <form id="milestone-form"> 的提交事件
+                     -->
+                     <button type="submit" class="btn btn-save">Save Progress</button>
+                </div>
+            </div>
+        </form> <!-- !!! </form> 标签在这里结束 !!! -->
+    </div>
+</div>

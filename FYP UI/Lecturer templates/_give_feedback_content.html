@@ -1,0 +1,68 @@
+<!-- Lecturer templates/_give_feedback_content.html -->
+<header>
+    <h1>Review Title Registration Form</h1>
+    <p>Review the student's submission details and provide your feedback.</p>
+</header>
+<div class="card">
+    <!-- Section 1: Details of Student (只读) -->
+    <div class="form-section">
+        <h4>Details of Student</h4>
+        <div class="trf-grid">
+            <div class="grid-col">
+                <div class="detail-item"><strong>Student Name:</strong> <span id="detail-student-name"></span></div>
+                <div class="detail-item"><strong>Student ID:</strong> <span id="detail-student-id"></span></div>
+                <div class="detail-item"><strong>Phone Num:</strong> <span id="detail-phone"></span></div>
+                <div class="detail-item"><strong>Programme:</strong> <span id="detail-programme"></span></div>
+                <div class="detail-item"><strong>Semester:</strong> <span id="detail-semester"></span></div>
+            </div>
+            <div class="grid-col">
+                <div class="detail-item"><strong>Project Category:</strong> <span id="detail-category"></span></div>
+                <div class="detail-item"><strong>Proposed Project Title:</strong> <p id="detail-title"></p></div>
+            </div>
+        </div>
+    </div>
+    <!-- Section 2: Details of Supervisor -->
+    <div class="form-section">
+        <h4>Details of Supervisor</h4>
+        <div class="trf-grid">
+            <div class="grid-col"><div class="detail-item"><strong>Supervisor:</strong> <span id="detail-supervisor"></span></div></div>
+            <div class="grid-col"><div class="detail-item"><strong>Co-Supervisor:</strong> <span id="detail-co-supervisor"></span></div></div>
+        </div>
+    </div>
+    <!-- Section 3: Project Details -->
+     <div class="form-section">
+         <h4>Project Details</h4>
+         <div class="trf-grid-3-col">
+            <div class="detail-item-box"><strong>Project Title & Short Description</strong><p id="detail-box-description"></p></div>
+            <div class="detail-item-box"><strong>Current Problem/Pain Point/Challenges</strong><p id="detail-box-problem"></p></div>
+            <div class="detail-item-box"><strong>Value Brought by the Project</strong><p id="detail-box-value"></p></div>
+            <div class="detail-item-box"><strong>Scope (Target user, tools, etc.)</strong><p id="detail-box-scope"></p></div>
+            <div class="detail-item-box"><strong>Similar System/Application/Research</strong><p id="detail-box-similar"></p></div>
+            <div class="detail-item-box"><strong>Proposed Project Features</strong><p id="detail-box-features"></p></div>
+         </div>
+         <div class="detail-item"><strong>Submitted Document:</strong><a href="#" id="detail-document-link" class="btn btn-download" target="_blank"></a></div>
+    </div>
+    <hr class="divider">
+    <!-- Section 4: Feedback Form -->
+    <form id="feedback-form">
+    <h3>Your Feedback & Action</h3>
+    <div class="form-group">
+        <label for="feedback-comments">Comments</label>
+        <textarea id="feedback-comments" name="feedback-comments" rows="8" placeholder="Provide constructive feedback..." required></textarea>
+    </div>
+
+    <!-- !!! 关键修改: 把这部分完整的代码加回来 !!! -->
+    <div class="form-group">
+        <label>Set New Status</label>
+        <div class="status-options">
+            <input type="radio" id="status-approve" name="status" value="approved" checked>
+            <label for="status-approve" class="status-label approve">✔ Approve</label>
+
+            <input type="radio" id="status-revision" name="status" value="revision">
+            <label for="status-revision" class="status-label revision">❌ Needs Revision</label>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-submit-feedback">Submit Feedback</button>
+</form>
+</div>

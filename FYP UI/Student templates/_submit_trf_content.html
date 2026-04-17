@@ -1,0 +1,130 @@
+<!-- Student templates/_submit_trf_content.html -->
+<header>
+    <h1>Title Registration Form (Final Year Project)</h1>
+    <p>Please fill in all the required details as per the official TRF document.</p>
+</header>
+
+<div class="card trf-form-container">
+    <form id="trf-form">
+        
+        <!-- === Section 1: Details of Student === -->
+        <div class="form-section">
+            <h4>Details of Student</h4>
+            <div class="trf-grid">
+                <!-- 左侧学生信息 -->
+                <div class="grid-col">
+                    <div class="form-group-inline">
+                        <label for="student-name">Student Name:</label>
+                        <input type="text" id="student-name" name="student-name" required>
+                    </div>
+                    <div class="form-group-inline">
+                        <label for="student-id">Student ID:</label>
+                        <input type="text" id="student-id" name="student-id" required>
+                    </div>
+                    <div class="form-group-inline">
+                        <label for="Student-phone">Phone Num:</label>
+                        <input type="text" id="student-phone" name="phone_no">
+                    </div>
+                     <div class="form-group-inline">
+                        <label for="student-programme">Programme:</label>
+                        <input type="text" id="student-programme" name="student-programme" required>
+                    </div>
+                    <div class="form-group-inline">
+                        <label for="student-semester">Semester:</label>
+                        <input type="text" id="student-semester" name="student-semester" required>
+                    </div>
+                </div>
+                <!-- 右侧项目信息 -->
+                <div class="grid-col">
+                    <div class="form-group">
+                        <label>Project Category (tick one):</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="project-category" value="system-dev"> System/Application Development</label>
+                            <label><input type="radio" name="project-category" value="research"> Research-Based</label>
+                            <label><input type="radio" name="project-category" value="hybrid"> Hybrid (Research + Development)</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-title">Proposed Project Title:</label>
+                        <textarea id="project-title" name="project-title" rows="4" required></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Section 2: Details of Supervisor === -->
+        <div class="form-section">
+            <h4>Details of Supervisor</h4>
+            <div class="trf-grid">
+                <!-- 左侧：选择主导师 -->
+                <div class="grid-col">
+                     <div class="form-group">
+                        <label for="supervisor-select">Name:</label>
+                        <select id="supervisor-select" name="supervisor" required>
+                            <option value="" disabled selected>-- Please choose a supervisor --</option>
+                            <option value="2">Mr. Cheng Haw Yih</option>
+                            <option value="4">Ms. Khairunnisa Ibrahim</option>
+                            <option value="5">Mr. Tan Wei</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- 右侧：选择副导师 (可选) -->
+                <div class="grid-col">
+                    <div class="form-group">
+                        <label for="co-supervisor-select">Details of Co-Supervisor (optional):</label>
+                        <select id="co-supervisor-select" name="co-supervisor">
+                            <option value="" selected>-- None --</option>
+                            <option value="2">Mr. Cheng Haw Yih</option>
+                            <option value="4">Ms. Khairunnisa Ibrahim</option>
+                            <option value="5">Mr. Tan Wei</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Section 3: Project Details (The 6 boxes) === -->
+        <div class="form-section">
+             <h4>Project Details (*Fill in bullet points in 1 page ONLY)</h4>
+             <div class="trf-grid-3-col">
+                <div class="form-group">
+                    <label>Project Title & Short Description</label>
+                    <textarea name="detail-desc" rows="12" placeholder="• Your project title...&#10;• A short summary..."></textarea>
+                </div>
+                 <div class="form-group">
+                    <label>Current Problem/Pain Point/Challenges</label>
+                    <textarea name="detail-problem" rows="12" placeholder="• What is the main problem...&#10;• Who is affected..."></textarea>
+                </div>
+                 <div class="form-group">
+                    <label>Value Brought by the Project</label>
+                    <textarea name="detail-value" rows="12" placeholder="• How does your project solve the problem...&#10;• What is the benefit..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Scope (Target user, tools, etc.)</label>
+                    <textarea name="detail-scope" rows="12" placeholder="• Target users are...&#10;• Tools: Python, Flask, React..."></textarea>
+                </div>
+                 <div class="form-group">
+                    <label>Similar System/Application/Research</label>
+                    <textarea name="detail-similar" rows="12" placeholder="• Existing system A does...&#10;• My project is different because..."></textarea>
+                </div>
+                 <div class="form-group">
+                    <label>Proposed Project Features</label>
+                    <textarea name="detail-features" rows="12" placeholder="• Feature 1: User login...&#10;• Feature 2: Dashboard..."></textarea>
+                </div>
+             </div>
+        </div>
+
+        <!-- === Final Submission Button === -->
+        <div class="form-section submit-section">
+             <div class="form-group">
+                <label for="file-upload">Upload Final TRF Document (Optional)</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" id="file-upload" name="file-upload">
+                    <span id="file-name-display">No file chosen</span>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Submit Form</button>
+        </div>
+
+    </form>
+</div>

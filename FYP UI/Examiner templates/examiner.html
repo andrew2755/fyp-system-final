@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYPHub - Examiner Dashboard</title>
+  <link rel="stylesheet" href="C:\Users\VIVOBOOK\Downloads\FYP\FYP UI\Examiner static\examiner.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>FYPHub</h2>
+    <ul>
+      <li class="active">🏠 Dashboard</li>
+      <li>📄 View Submissions</li>
+      <li>📝 Provide Feedback</li>
+      <li>📢 Announcements</li>
+      <li class="logout">🔐 Logout</li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header>
+      <h1>Welcome, Examiner</h1>
+      <p>Review student submissions and upload your evaluation.</p>
+    </header>
+
+    <section class="cards">
+      <!-- Submissions Table -->
+      <div class="card">
+        <h3>Submissions to Review</h3>
+        <table>
+          <tr>
+            <th>Student Name</th>
+            <th>Project Title</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+          <tr>
+            <td>Andrew Sia</td>
+            <td>Intelligent FYP System</td>
+            <td><span class="status pending">Pending Review</span></td>
+            <td><button class="btn">Open</button></td>
+          </tr>
+          <tr>
+            <td>Melissa Tan</td>
+            <td>AI-Powered Chatbot</td>
+            <td><span class="status reviewed">Reviewed</span></td>
+            <td><button class="btn">View</button></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Feedback Summary -->
+      <div class="card">
+        <h3>Recent Feedback Submitted</h3>
+        <ul class="feedback-list">
+          <li>✅ Feedback for Andrew Sia submitted on 10 Oct 2025</li>
+          <li>🕒 Pending feedback for Jason Lee</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

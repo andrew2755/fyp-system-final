@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYPHub - Login</title>
+  <link rel="stylesheet" href="../static/UI.CSS">
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>FYPHub</h1>
+    <p id="error-message" style="color: red; text-align: center;"></p>
+    <!-- 
+      !!! 关键修改 #1: 加上 id="login-form" !!!
+      现在 JavaScript 就能找到这个表单了。
+    -->
+    <form id="login-form">
+      <input type="text" placeholder="Email / Student ID" required />
+      <input type="password" placeholder="Password" required />
+
+      <div class="role-selection">
+        <!-- 帮你移除了 Examiner -->
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="lecturer"> Lecturer</label>
+        <label><input type="radio" name="role" value="coordinator"> Coordinator</label>
+      </div>
+
+      <button type="submit">Login</button>
+      <a href="#" class="forgot">Forgot Password?</a>
+    </form>
+    <p class="footer">© 2025 University of Technology Sarawak</p>
+  </div>
+
+  <!-- 你的JS文件路径是正确的，保持不变 -->
+  <script src="../static/js/UI.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,470 @@
+/* =============================================== */
+/* ===  全局和布局样式 (与学生端保持一致) === */
+/* =============================================== */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.dashboard-container { display: flex; }
+
+/* =============================================== */
+/* ===  侧边栏样式 (与学生端保持一致) === */
+/* =============================================== */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #1e293b;
+    color: #e2e8f0;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+.sidebar h2 { color: #fff; text-align: center; font-size: 1.8rem; margin: 0 0 40px 0; }
+.sidebar ul { list-style-type: none; padding: 0; margin: 0; flex-grow: 1; }
+.sidebar li a { display: block; color: #cbd5e1; text-decoration: none; padding: 16px 20px; border-radius: 8px; margin-bottom: 8px; font-weight: 500; transition: background-color 0.2s, color 0.2s; }
+.sidebar li a:hover { background-color: #334155; color: #ffffff; }
+.sidebar li.active a { background-color: #0d6efd; color: #ffffff; font-weight: 600; }
+.sidebar li.logout a { background-color: #dc3545; color: #ffffff; }
+.sidebar li.logout a:hover { background-color: #bb2d3b; }
+
+/* =============================================== */
+/* ===  右侧主内容区样式 === */
+/* =============================================== */
+.main-content { flex-grow: 1; padding: 40px 50px; height: 100vh; overflow-y: auto; box-sizing: border-box; }
+.main-content header { margin-bottom: 40px; }
+.main-content header h1 { font-size: 2.5rem; margin: 0; font-weight: 700; color: #1e293b; }
+.main-content header p { font-size: 1.1rem; color: #6c757d; margin: 5px 0 0 0; }
+
+/* 两列布局的容器 */
+.grid-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 左侧占2份，右侧占1份 */
+    gap: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+.card h3 { margin-top: 0; color: #1e293b; font-size: 1.25rem; }
+
+
+/* =============================================== */
+/* ===  专业表格样式 (核心部分) === */
+/* =============================================== */
+table {
+    width: 100%;
+    border-collapse: collapse; /* 移除单元格间距 */
+}
+table th, table td {
+    text-align: left;
+    padding: 16px 8px;
+    border-bottom: 1px solid #e9ecef; /* 行之间的分割线 */
+}
+table th {
+    color: #6c757d;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+table tr:last-child td {
+    border-bottom: none; /* 最后一行没有分割线 */
+}
+
+/* 状态标签的样式 */
+.status {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+.status.submitted { color: #146c43; background-color: #d1e7dd; }
+.status.pending { color: #664d03; background-color: #fff3cd; }
+.status.revision { color: #b02a37; background-color: #f8d7da; }
+
+/* 操作按钮的样式 */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+.btn:hover {
+    opacity: 0.85; /* 透明度可以稍微调整，让效果更细腻 */
+}
+
+/* 主要操作按钮 (Review) */
+.btn.btn-review {
+    background-color: #1e293b; /* 深蓝灰色背景 */
+    color: #ffffff; /* 白色文字 */
+}
+
+/* 次要操作按钮 (View / View Details) */
+.btn.btn-view {
+    background-color: transparent; /* 透明背景 */
+    color: #343a40; /* 深灰色文字 */
+    border: 1px solid #ced4da; /* 添加一个清晰的浅灰色边框 */
+}
+
+/* 次要按钮的悬停效果 */
+.btn.btn-view:hover {
+    background-color: #f8f9fa; /* 悬停时背景变成非常浅的灰色 */
+    border-color: #adb5bd; /* 悬停时边框颜色加深一点 */
+    opacity: 1; /* 覆盖掉通用的透明度效果，让背景色变化更明显 */
+}
+
+/* =============================================== */
+/* ===  CSS FOR GIVE FEEDBACK PAGE  === */
+/* =============================================== */
+
+/* 学生提交信息展示区的样式 */
+.submission-details h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.detail-item {
+    margin-bottom: 15px;
+}
+
+.detail-item strong {
+    display: block;
+    color: #6c757d;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.detail-item span, .detail-item p {
+    color: #343a40;
+    line-height: 1.6;
+}
+
+/* 分割线的样式 */
+.divider {
+    border: none;
+    border-top: 1px solid #e9ecef;
+    margin: 30px 0;
+}
+
+
+/* 状态选择按钮 (Approve / Needs Revision) 的样式 */
+.status-options {
+    display: flex;
+    gap: 15px; /* 按钮之间的间距 */
+}
+
+/* 隐藏原始的单选按钮圆圈 */
+.status-options input[type="radio"] {
+    display: none;
+}
+
+/* 自定义的标签按钮样式 */
+.status-options .status-label {
+    padding: 10px 20px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+/* 选中状态的样式 */
+.status-options input[type="radio"]:checked + .status-label {
+    color: #fff;
+    border-width: 2px;
+}
+
+/* "Approve" 按钮的颜色 */
+.status-options input[type="radio"]:checked + .status-label.approve {
+    background-color: #198754; /* 绿色 */
+    border-color: #198754;
+}
+
+/* "Needs Revision" 按钮的颜色 */
+.status-options input[type="radio"]:checked + .status-label.revision {
+    background-color: #dc3545; /* 红色 */
+    border-color: #dc3545;
+}
+
+/* "提交反馈" 按钮的样式 */
+.btn-submit-feedback {
+    background-color: #0d6efd;
+    color: #fff;
+    padding: 12px 25px; /* 按钮大一点，更醒目 */
+    margin-top: 10px;
+    font-size: 1rem;
+}
+
+/* =============================================== */
+/* ===  CSS FOR DOWNLOAD BUTTON  === */
+/* =============================================== */
+
+.btn-download {
+    display: inline-block; /* 让链接表现得像一个块级元素，可以设置padding */
+    background-color: #e9ecef;
+    color: #343a40;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none; /* 移除链接的下划线 */
+    font-weight: 500;
+    transition: background-color 0.2s;
+    border: 1px solid #ced4da;
+}
+
+.btn-download:hover {
+    background-color: #dee2e6; /* 鼠标悬停时颜色加深 */
+    border-color: #adb5bd;
+}
+
+/* =============================================== */
+/* ===  CSS FOR ANNOUNCEMENTS PAGE (Lecturer) === */
+/* =============================================== */
+
+/* 每个公告项的卡片样式 */
+.announcement-item {
+    background-color: #ffffff;
+    border-left: 4px solid #6c757d; /* 中性的灰色边框 */
+    border-radius: 0 8px 8px 0;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.announcement-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px); /* 鼠标悬停时轻微上浮 */
+}
+
+/* 公告标题 */
+.announcement-item h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #343a40;
+}
+
+/* 元数据 (发布人和日期) */
+.announcement-meta {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f1f1; /* 浅色分割线 */
+}
+
+/* 公告正文 */
+.announcement-body p {
+    margin: 0;
+    line-height: 1.6;
+    color: #495057;
+}
+
+/* =============================================== */
+/* ===  CSS for New Lecturer Dashboard  === */
+/* =============================================== */
+
+.announcement-item-dashboard {
+    padding: 15px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.announcement-item-dashboard:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.announcement-item-dashboard h4 {
+    margin: 0 0 5px 0;
+    font-weight: 600;
+}
+
+/* ======================================================= */
+/* ===  CSS for Upgraded Give Feedback Page (Lecturer) === */
+/* ======================================================= */
+
+/* 让讲师端的页面也能使用这些通用布局 */
+.form-section { margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid #e9ecef; }
+.form-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.form-section h4 { margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; color: #343a40; }
+.trf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.trf-grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+
+/* 只读信息项的样式 */
+.detail-item { margin-bottom: 15px; }
+.detail-item strong { display: block; color: #6c757d; margin-bottom: 5px; font-size: 0.9rem; }
+.detail-item span, .detail-item p { color: #343a40; line-height: 1.6; margin: 0; }
+
+/* 6个详情框的只读样式 */
+.detail-item-box {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    height: 200px; /* 固定高度，让布局更整齐 */
+    overflow-y: auto; /* 如果内容超长，可以滚动 */
+}
+.detail-item-box strong { font-size: 1rem; }
+.detail-item-box p { font-size: 0.95rem; }
+
+/* =============================================== */
+/* ===  CSS FOR MILESTONES PAGE (ALL VIEWS)  === */
+/* =============================================== */
+
+/* --- 1. 列表视图的样式 (List View) --- */
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.list-header h3 {
+    margin: 0;
+}
+
+.student-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s;
+}
+
+.student-list-item:hover {
+    background-color: #f8f9fa;
+}
+
+.student-list-item:last-child {
+    border-bottom: none;
+}
+
+.student-info strong {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.student-info span {
+    color: #6c757d;
+}
+
+.student-progress {
+    flex-basis: 30%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #0d6efd;
+    border-radius: 4px;
+}
+
+
+/* --- 2. 表单视图的样式 (Form View) --- */
+
+.back-button {
+    margin-bottom: 25px;
+}
+
+.milestone-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.milestone-table th, .milestone-table td {
+    border: 1px solid #dee2e6;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.milestone-table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.milestone-table .week { width: 5%; text-align: center; vertical-align: middle; }
+.milestone-table .milestone { width: 55%; }
+.milestone-table .marks { width: 10%; text-align: center; vertical-align: middle; }
+.milestone-table .score { width: 10%; text-align: center; }
+.milestone-table .action { width: 15%; text-align: center; }
+
+.milestone-table td strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.score-input {
+    width: 60px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+}
+
+.btn-verify {
+    width: 100%;
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-verify:hover {
+    background-color: #0b5ed7;
+}
+
+.btn-verify.approved {
+    background-color: #198754;
+    cursor: not-allowed;
+}
+
+.save-progress-bar {
+    text-align: right;
+    margin-top: 30px;
+}
+
+.btn-save {
+    background-color: #198754;
+    color: #fff;
+    padding: 12px 25px;
+    font-size: 1rem;
+}
+
+/* --- 3. 通用按钮样式 (确保存在) --- */
+.btn.btn-primary {
+    background-color: #0d6efd;
+    color: #fff;
+}
+.btn.btn-secondary {
+    background-color: #e9ecef;
+    color: #343a40;
+}

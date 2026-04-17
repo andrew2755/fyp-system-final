@@ -1,0 +1,25 @@
+<!-- _lecturer_dashboard_content.html -->
+<header>
+  <h1>Welcome, Lecturer</h1>
+  <p>Track your assigned students and manage feedback</p>
+</header>
+<div class="grid-container">
+  <div class="card main-card">
+    <h3>Student Submissions</h3>
+    <table>
+      <thead>
+        <tr><th>Student Name</th><th>TRF Status</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <!-- 这个表格会由JS动态填充 -->
+      </tbody>
+    </table>
+  </div>
+  <div class="card side-card">
+    <h3>Announcements</h3>
+    <!-- !!! 关键修改: 确保这个容器有ID !!! -->
+    <div id="dashboard-announcements-container">
+      <p>Loading...</p>
+    </div>
+  </div>
+</div>

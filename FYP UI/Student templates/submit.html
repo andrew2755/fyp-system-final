@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit TRF - FYPHub</title>
+    <!-- 链接到你唯一的、主要的CSS文件 -->
+    <link rel="stylesheet" href="../Student static/submit.css"> 
+</head>
+<body>
+    <!-- 1. 使用和Dashboard一样的父容器 -->
+    <div class="dashboard-container">
+
+        <!-- 2. 复制一个完全一样的侧边栏 -->
+        <div class="sidebar">
+            <h2 class="sidebar-title">FYPHub</h2>
+            <ul>
+                <!-- Dashboard 链接 -->
+                <li><a href="student.html">Dashboard</a></li>
+                <!-- 
+                  !!! 关键: 给当前页面的 li 标签加上 class="active" !!!
+                  这样CSS就能知道要高亮显示这个按钮
+                -->
+                <li class="active"><a href="submit_trf.html">Submit TRF</a></li>
+                <!-- 其他页面的链接 -->
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="announcements.html">Announcements</a></li>
+                <!-- 登出按钮 -->
+                <li class="logout"><a href="../templates/UI.html">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- 3. 右侧的主内容区域 -->
+        <div class="main-content">
+            <header>
+                <h1>Submit Title Registration Form (TRF)</h1>
+            </header>
+            
+            <!-- 4. 把表单放在一个白色卡片里，让它看起来更专业 -->
+            <div class="content-card">
+                <form id="trf-form">
+                    <div class="form-group">
+                        <label for="project-title">Project Title</label>
+                        <input type="text" id="project-title" name="project-title" placeholder="Enter your proposed project title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-background">Project Background / Description</label>
+                        <textarea id="project-background" name="project-background" rows="10" placeholder="Provide a brief background, problem statements, and objectives of your project." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="file-upload">Upload Document (Optional)</label>
+                        <input type="file" id="file-upload" name="file-upload">
+                    </div>
+                    <button type="submit" class="btn-submit">Submit for Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

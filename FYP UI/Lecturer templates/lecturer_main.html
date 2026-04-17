@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FYPHub - Lecturer Dashboard</title>
+  <!-- 确保CSS文件路径正确 -->
+  <link rel="stylesheet" href="../Lecturer static/Lecturer.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+      <h2>FYPHub</h2>
+      <!-- 在 lecturer_main.html 里 -->
+<!-- 在 lecturer_main.html 里 -->
+<ul>
+  <li class="active"><a href="#dashboard">🏠 Dashboard</a></li>
+  <li><a href="#student-submissions">📁 Student Submissions</a></li>
+  <!-- !!! 关键修改: 添加新的里程碑验证页面链接 !!! -->
+  <li><a href="#milestones">🏆 Milestones Verification</a></li>
+  <li><a href="#announcements">📢 Announcements</a></li>
+  <li class="logout"><a href="../templates/UI.html">🔐 Logout</a></li>
+</ul>
+    </div>
+
+    <!-- 
+      !!! 关键修改 #2:
+      给主内容区加上 id="dynamic-content"，并清空，等待JS填充。
+    -->
+    <div class="main-content" id="dynamic-content">
+      <!-- 讲师端的内容将在这里动态显示 -->
+    </div>
+  </div>
+
+  <!-- 
+    !!! 关键修改 #3:
+    引入讲师端专属的JS控制器。
+  -->
+  <script src="../Lecturer static/lecturer_app.js"></script>
+</body>
+</html>
