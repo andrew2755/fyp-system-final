@@ -4,7 +4,7 @@ from werkzeug.utils import secure_filename # 在顶部也加上这个
 # backend/app.py
 
 # 1. 导入我们需要的工具
-from flask import Flask, jsonify, request,  session, send_from_directory
+from flask import Flask, jsonify, request,  session
 # 导入我们新安装的官方MySQL连接器
 import mysql.connector
 # 导入我们新安装的CORS工具
@@ -68,42 +68,35 @@ def login():
         return jsonify({'success': False, 'message': 'An internal server error occurred'}), 500
 
 # =============================================================
-# === 第二个API接口：处理TRF表单提交 (最终版) ===
+# === 第二个API接口：处理TRF表单提交 (简化版 - 无文件上传) ===
 # =============================================================
 @app.route('/api/submissions', methods=['POST'])
 def handle_submission():
-    # 1. 分别获取文本数据和文件数据
-    data = request.form
-    file = request.files.get('file-upload') # 'file-upload' 必须和HTML里的 name 属性一致
-
-    document_path = None
-    if file and file.filename != '':
-        filename = secure_filename(file.filename)
-        document_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-        file.save(document_path)
-        document_path = document_path.replace('\\', '/')
-        print(f"File saved to: {document_path}") # 在后端终端打印日志，方便调试
+    # 1. 直接获取前端发送的JSON数据
+    data = request.get_json()
+    if not data:
+        return jsonify({'success': False, 'message': 'No data provided'}), 400
 
     try:
         # 2. 从 data 中提取所有文本字段
-        student_id = data.get('student_user_id')
-        supervisor_id = data.get('supervisor')
-        co_supervisor_id = data.get('co-supervisor') if data.get('co-supervisor') else None
-        student_name = data.get('student-name')
-        student_id_no = data.get('student-id')
+        student_user_id = data.get('student_user_id')
+        supervisor_id = data.get('supervisor_id')
+        co_supervisor_id = data.get('co_supervisor_id')
+        student_name = data.get('student_name')
+        student_id_no = data.get('student_id_no')
         phone_no = data.get('phone_no')
-        programme = data.get('student-programme')
-        semester = data.get('student-semester')
-        category = data.get('project-category')
-        title = data.get('project-title')
-        detail_desc = data.get('detail-desc')
-        detail_problem = data.get('detail-problem')
-        detail_value = data.get('detail-value')
-        detail_scope = data.get('detail-scope')
-        detail_similar = data.get('detail-similar')
-        detail_features = data.get('detail-features')
+        programme = data.get('programme')
+        semester = data.get('semester')
+        project_category = data.get('project_category')
+        proposed_project_title = data.get('proposed_project_title')
+        detail_description = data.get('detail_description')
+        detail_problem = data.get('detail_problem')
+        detail_value = data.get('detail_value')
+        detail_scope = data.get('detail_scope')
+        detail_similar_system = data.get('detail_similar_system')
+        detail_features = data.get('detail_features')
         
-        # 3. 准备SQL语句，这次包含了 document_path
+        # 3. 准备一个不包含 document_path 的SQL插入语句
         query = """
             INSERT INTO submissions (
                 student_user_id, supervisor_user_id, co_supervisor_user_id,
@@ -111,18 +104,19 @@ def handle_submission():
                 project_category, proposed_project_title,
                 detail_description, detail_problem, detail_value,
                 detail_scope, detail_similar_system, detail_features,
-                document_path, status 
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                status 
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
         """
         values = (
-            student_id, supervisor_id, co_supervisor_id,
+            student_user_id, supervisor_id, co_supervisor_id,
             student_name, student_id_no, phone_no, programme, semester,
-            category, title,
-            detail_desc, detail_problem, detail_value,
-            detail_scope, detail_similar, detail_features,
-            document_path, 'submitted' 
+            project_category, proposed_project_title,
+            detail_description, detail_problem, detail_value,
+            detail_scope, detail_similar_system, detail_features,
+            'submitted' 
         )
 
+        # 4. 连接数据库并执行
         conn = get_db_connection()
         cursor = conn.cursor()
         cursor.execute(query, values)
@@ -135,7 +129,7 @@ def handle_submission():
 
     except Exception as e:
         print(f"Submission error: {e}")
-        return jsonify({'success': False, 'message': f'An internal server error occurred'}), 500
+        return jsonify({'success': False, 'message': 'An internal server error occurred'}), 500
 
 # =============================================================
 # === 第三个API接口：获取某位讲师的所有提交项 ===
@@ -750,17 +744,39 @@ def get_student_dashboard_data(student_id):
         return jsonify({'success': False, 'message': 'An internal server error occurred'}), 500
     
 # =============================================================
-# === API for File Serving: Download a file from uploads folder ===
+# === API for Lecturer: Get ALL submissions for conflict check ===
 # =============================================================
-# <path:filename> 可以匹配包含斜杠的路径
-@app.route('/api/download/<path:filename>', methods=['GET'])
-def download_file(filename):
+@app.route('/api/submissions/all', methods=['GET'])
+def get_all_submissions():
+    # (之后我们会在这里加上权限验证，确保只有讲师和协调员能访问)
     try:
-        # send_from_directory 是Flask提供的、安全地发送文件的功能
-        # 它会从我们配置的 UPLOAD_FOLDER 里寻找文件
-        return send_from_directory(app.config['UPLOAD_FOLDER'], filename, as_attachment=True)
-    except FileNotFoundError:
-        return jsonify({'success': False, 'message': 'File not found'}), 404
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        # 这个查询和之前几乎一样，但它没有 WHERE supervisor_user_id = %s 的限制
+        query = """
+            SELECT 
+                id, 
+                student_name, 
+                proposed_project_title, 
+                created_at, 
+                status 
+            FROM submissions
+            ORDER BY created_at DESC
+        """
+        
+        cursor.execute(query)
+        all_submissions = cursor.fetchall()
+        
+        cursor.close()
+        conn.close()
+        
+        return jsonify({'success': True, 'submissions': all_submissions})
+
+    except Exception as e:
+        print(f"An error occurred while fetching all submissions: {e}")
+        return jsonify({'success': False, 'message': 'An internal server error occurred'}), 500
+
 
 # 测试路由
 @app.route('/')

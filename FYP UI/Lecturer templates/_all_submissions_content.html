@@ -1,0 +1,27 @@
+<!-- Lecturer templates/_all_submissions_content.html -->
+<header>
+    <h1>All FYP Submissions (Global View)</h1>
+    <p>Review all submissions across the department to check for title conflicts.</p>
+</header>
+
+<!-- 
+  下面的表格结构和 _student_submissions_content.html 完全一样。
+  我们甚至可以给它的 a 标签也加上 href，让讲师可以点进去看任何人的详情。
+-->
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Project Title</th>
+                <th>Date Submitted</th>
+                <th>TRF Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 这个表格将由一个新的JS函数来动态填充 -->
+            <tr><td colspan="5">Loading all submissions...</td></tr>
+        </tbody>
+    </table>
+</div>

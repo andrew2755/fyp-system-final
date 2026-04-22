@@ -42,33 +42,53 @@ const fetchAndRenderDashboardCards = async () => {
 const fetchAndRenderAnnouncements = async () => {
     const dashboardContainer = document.getElementById('dashboard-announcements-container');
     const listContainer = document.getElementById('announcements-list-container');
-    if (!dashboardContainer && !listContainer) return;
-    try {
-        const response = await fetch('http://127.0.0.1:5000/api/announcements');
-        const data = await response.json();
-        const display = (container, announcements, isDashboard) => {
-            container.innerHTML = '';
-            announcements.forEach(ann => {
-                if (isDashboard) {
-                    const p = document.createElement('p');
-                    p.textContent = `Latest: "${ann.title}"`;
-                    container.appendChild(p);
-                } else {
-                    const item = document.createElement('div');
-                    item.className = 'announcement-item';
-                    item.innerHTML = `<h3>${ann.title}</h3><p class="announcement-meta">Posted by ${ann.coordinator_name} on ${new Date(ann.created_at).toLocaleDateString()}</p><div class="announcement-body"><p>${ann.content}</p></div>`;
-                    container.appendChild(item);
-                }
-            });
-        };
-        if (data.success && data.announcements.length > 0) {
-            if (dashboardContainer) display(dashboardContainer, data.announcements.slice(0, 2), true);
-            if (listContainer) display(listContainer, data.announcements, false);
-        } else {
-            if (dashboardContainer) dashboardContainer.innerHTML = '<p>No recent announcements.</p>';
-            if (listContainer) listContainer.innerHTML = '<p>No announcements found.</p>';
+    
+    // --- Dashboard 公告的逻辑 ---
+    if (dashboardContainer) {
+        try {
+            const response = await fetch('http://127.0.0.1:5000/api/announcements');
+            const data = await response.json();
+            
+            // 找到卡片里专门用来显示内容的 <p> 标签
+            const p = dashboardContainer.querySelector('p');
+
+            if (data.success && data.announcements.length > 0) {
+                // 只更新这个 <p> 标签的文本内容
+                p.textContent = `Latest: "${data.announcements[0].title}"`; // 只取最新的那一条
+            } else {
+                p.textContent = 'No recent announcements.';
+            }
+        } catch (error) {
+            console.error('Error fetching dashboard announcements:', error);
+            if(dashboardContainer.querySelector('p')) dashboardContainer.querySelector('p').textContent = 'Could not load.';
         }
-    } catch (error) { console.error('Error fetching announcements:', error); }
+    }
+
+    // --- 公告列表页的逻辑 (保持不变) ---
+    if (listContainer) {
+        try {
+            const response = await fetch('http://127.0.0.1:5000/api/announcements');
+            const data = await response.json();
+
+            if (data.success && data.announcements.length > 0) {
+                listContainer.innerHTML = ''; // 列表页可以安全地清空
+                data.announcements.forEach(ann => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'announcement-item';
+                    itemDiv.innerHTML = `
+                        <h3>${ann.title}</h3>
+                        <p class="announcement-meta">Posted by ${ann.coordinator_name} on ${new Date(ann.created_at).toLocaleDateString()}</p>
+                        <div class="announcement-body"><p>${ann.content}</p></div>
+                    `;
+                    listContainer.appendChild(itemDiv);
+                });
+            } else {
+                listContainer.innerHTML = '<p>No announcements found.</p>';
+            }
+        } catch (error) {
+            console.error('Error fetching announcements:', error);
+        }
+    }
 };
 
 const fetchAndRenderFeedback = async () => {
@@ -160,63 +180,58 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
     
-    // --- 事件监听器 ---
-    mainContentContainer.addEventListener('change', (event) => {
-        if (event.target.id === 'file-upload') {
-            const fileInput = event.target;
-            const fileNameDisplay = document.getElementById('file-name-display');
-            if (fileNameDisplay) {
-                fileNameDisplay.textContent = fileInput.files.length > 0 ? fileInput.files[0].name : 'No file chosen';
-            }
-        }
-    });
 
     mainContentContainer.addEventListener('submit', async (event) => {
         if (event.target.id === 'trf-form') {
-            event.preventDefault();
-            const formData = new FormData(event.target);
-            formData.append('student_user_id', 1); // 临时硬编码
-            const submissionData = {
-                student_name: formData.get('student-name'),
-                student_id_no: formData.get('student-id'),
-                phone_no: formData.get('phone_no'),
-                programme: formData.get('student-programme'),
-                semester: formData.get('student-semester'),
-                project_category: formData.get('project-category'),
-                proposed_project_title: formData.get('project-title'),
-                supervisor_id: formData.get('supervisor'),
-                co_supervisor_id: formData.get('co-supervisor') || null,
-                detail_description: formData.get('detail-desc'),
-                detail_problem: formData.get('detail-problem'),
-                detail_value: formData.get('detail-value'),
-                detail_scope: formData.get('detail-scope'),
-                detail_similar_system: formData.get('detail-similar'),
-                detail_features: formData.get('detail-features'),
-                student_user_id: 1 
-            };
-            try {
-                const response = await fetch('http://127.0.0.1:5000/api/submissions', {
-                    method: 'POST',
-                    // !!! 不要设置 'Content-Type' header !!!
-                    // 当你发送 FormData 时，浏览器会自动设置正确的
-                    // 'Content-Type: multipart/form-data' 和必要的 boundary
-                    body: formData 
-                });
+    event.preventDefault();
 
-                const result = await response.json();
+    // 1. 获取表单本身
+    const form = event.target;
+    
+    // 2. 手动从每一个输入框里收集数据，构建一个JS对象
+    const submissionData = {
+        student_user_id: 1, // 临时硬编码
+        student_name: form.querySelector('input[name="student-name"]').value,
+        student_id_no: form.querySelector('input[name="student-id"]').value,
+        phone_no: form.querySelector('input[name="phone_no"]').value,
+        programme: form.querySelector('input[name="student-programme"]').value,
+        semester: form.querySelector('input[name="student-semester"]').value,
+        project_category: form.querySelector('input[name="project-category"]:checked') ? form.querySelector('input[name="project-category"]:checked').value : null,
+        proposed_project_title: form.querySelector('textarea[name="project-title"]').value,
+        supervisor_id: form.querySelector('select[name="supervisor"]').value,
+        co_supervisor_id: form.querySelector('select[name="co-supervisor"]').value || null,
+        detail_description: form.querySelector('textarea[name="detail-desc"]').value,
+        detail_problem: form.querySelector('textarea[name="detail-problem"]').value,
+        detail_value: form.querySelector('textarea[name="detail-value"]').value,
+        detail_scope: form.querySelector('textarea[name="detail-scope"]').value,
+        detail_similar_system: form.querySelector('textarea[name="detail-similar"]').value,
+        detail_features: form.querySelector('textarea[name="detail-features"]').value
+    };
 
-                if (result.success) {
-                    alert('TRF submitted successfully!');
-                    window.location.hash = '#dashboard';
-                } else {
-                    alert(`Submission failed: ${result.message}`);
-                }
+    // 3. 发送一个标准的 JSON 请求
+    try {
+        const response = await fetch('http://127.0.0.1:5000/api/submissions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json' // 明确告诉后端这是JSON
+            },
+            body: JSON.stringify(submissionData) // 把JS对象转换成JSON字符串
+        });
 
-            } catch (error) {
-                console.error('Error submitting form:', error);
-                alert('An error occurred. Cannot connect to the server.');
-            }
+        const result = await response.json();
+
+        if (result.success) {
+            alert('TRF submitted successfully!');
+            window.location.hash = '#dashboard';
+        } else {
+            alert(`Submission failed: ${result.message}`);
         }
+
+    } catch (error) {
+        console.error('Error submitting form:', error);
+        alert('An error occurred. Cannot connect to the server.');
+    }
+}
     });
 
     // --- !!! 路由初始化 (最关键的部分) !!! ---

@@ -1,3 +1,33 @@
+const fetchAndRenderAllSubmissions = async () => {
+        const tableBody = document.querySelector('.main-content table tbody');
+        if (!tableBody) return;
+
+        try {
+            const response = await fetch('http://127.0.0.1:5000/api/submissions/all');
+            const data = await response.json();
+            if (data.success && data.submissions.length > 0) {
+                tableBody.innerHTML = '';
+                data.submissions.forEach(submission => {
+                    const row = document.createElement('tr');
+                    const statusClass = (submission.status || '').toLowerCase().replace(' ', '-');
+                    // 这里的按钮都指向详情页，让讲师可以查看任何人的详情
+                    row.innerHTML = `
+                        <td>${submission.student_name || 'N/A'}</td>
+                        <td>${submission.proposed_project_title || 'N/A'}</td>
+                        <td>${new Date(submission.created_at).toLocaleDateString()}</td>
+                        <td><span class="status ${statusClass}">${submission.status}</span></td>
+                        <td><a href="#give-feedback/${submission.id}" class="btn btn-view">View Details</a></td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } else {
+                tableBody.innerHTML = '<tr><td colspan="5">No submissions found in the system.</td></tr>';
+            }
+        } catch (error) {
+            console.error('Error fetching all submissions:', error);
+        }
+    };
+
 // ===================================================================
 // === LECTURER_APP.JS - FINAL, COMPLETE, & FORMATTED VERSION ===
 // ===================================================================
@@ -143,33 +173,7 @@ const fetchAndRenderSubmissionDetails = async (submissionId) => {
             updateTextById('detail-box-similar', details.detail_similar_system);
             updateTextById('detail-box-features', details.detail_features);
 
-            // 文件下载链接 (保持不变)
-            const docLink = document.getElementById('detail-document-link');
-if (docLink) {
-    if (details.document_path) {
-        // 1. 获取从数据库来的、可能包含反斜杠 '\' 的路径
-        const originalPath = details.document_path;
-        
-        // 2. 使用 .replace(/\\/g, '/') 来确保所有反斜杠都被替换成正斜杠 '/'
-        //    这会把 'uploads\myfile.pdf' 变成 'uploads/myfile.pdf'
-        const webPath = originalPath.replace(/\\/g, '/');
 
-        // 3. 构建一个100%符合Web标准的URL
-        const downloadUrl = `http://127.0.0.1:5000/api/download/${webPath}`;
-        
-        // 4. 把这个正确的URL赋给下载按钮
-        docLink.href = downloadUrl;
-        
-        // (下面的部分保持不变)
-        // 我们可以做得更智能一点，动态显示文件名
-        const fileName = webPath.split('/').pop(); // 获取路径中的最后一部分，也就是文件名
-        docLink.textContent = `📄 Download ${fileName}`;
-        docLink.style.display = 'inline-block';
-    } else {
-        // 如果没有文件路径，就隐藏按钮
-        docLink.style.display = 'none';
-    }
-}
         } else {
             // ... (错误处理保持不变)
         }
@@ -280,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const routes = {
         'dashboard': '_lecturer_dashboard_content.html',
         'student-submissions': '_student_submissions_content.html',
+        'all-submissions': '_all_submissions_content.html', 
         'give-feedback': '_give_feedback_content.html',
         'milestones': '_milestones_content.html',
         'announcements': '_announcements_content.html'
@@ -299,6 +304,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // 根据 pageKey 调用对应的渲染函数
             if (pageKey === 'dashboard' || pageKey === 'student-submissions') {
                 await fetchAndRenderSubmissions();
+            }
+            if (pageKey === 'all-submissions') {
+                await fetchAndRenderAllSubmissions(); // 获取“全部”学生
             }
             if (pageKey === 'dashboard' || pageKey === 'announcements') {
                 await fetchAndRenderAnnouncements();
